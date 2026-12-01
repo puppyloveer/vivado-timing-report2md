@@ -1,7 +1,7 @@
 # vivado-timing-report2md
 
 [![ci](https://github.com/puppyloveer/vivado-timing-report2md/actions/workflows/ci.yml/badge.svg)](https://github.com/puppyloveer/vivado-timing-report2md/actions/workflows/ci.yml)
-[![python](https://img.shields.io/badge/python-3.8%2B-blue)](https://www.python.org)
+[![python](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Turn a Vivado timing report into a Markdown table you can actually paste into a pull request,
@@ -37,7 +37,7 @@ pip install vivado-timing-report2md
 pip install -e .
 ```
 
-No runtime dependencies. Python 3.8+.
+No runtime dependencies. Python 3.9+.
 
 ## Usage
 

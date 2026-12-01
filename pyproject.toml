@@ -7,7 +7,7 @@ name = "vivado-timing-report2md"
 version = "0.1.0"
 description = "Convert Xilinx Vivado timing reports into Markdown tables for pull requests, CI summaries and READMEs."
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "Gong Can" }]
 keywords = ["vivado", "fpga", "timing", "xilinx", "markdown", "rtl", "eda"]

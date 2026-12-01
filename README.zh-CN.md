@@ -17,7 +17,7 @@ CI 摘要和 README。
 pip install vivado-timing-report2md
 ```
 
-无运行时依赖，Python 3.8+。
+无运行时依赖，Python 3.9+。
 
 ## 用法
 
