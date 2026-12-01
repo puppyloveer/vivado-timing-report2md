@@ -1,0 +1,24 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.testdeps/
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Vivado scratch
+*.jou
+*.log
+*.str
+*.dcp
+*.bit
+Xilinx_lab/

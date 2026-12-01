@@ -1,0 +1,65 @@
+name: ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: Render a passing report
+        run: vt2md tests/fixtures/timing_met_25mhz.rpt -o "$RUNNER_TEMP/met.md" --top 3
+
+      - name: Gate must fail on the violated report
+        run: |
+          set +e
+          vt2md tests/fixtures/timing_violated_50mhz.rpt --fail-on violation --quiet
+          code=$?
+          set -e
+          if [ "$code" -ne 1 ]; then
+            echo "::error::expected exit code 1 from --fail-on violation, got $code"
+            exit 1
+          fi
+
+      - name: Gate must pass on the met report
+        run: vt2md tests/fixtures/timing_met_25mhz.rpt --fail-on any --quiet
+
+      - name: Gate must fail on unclocked registers
+        run: |
+          set +e
+          vt2md tests/fixtures/timing_unconstrained.rpt --fail-on unconstrained --quiet
+          code=$?
+          set -e
+          test "$code" -eq 1
+
+  summarise:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e .
+      - name: Job summary demo
+        run: |
+          vt2md tests/fixtures/timing_violated_50mhz.rpt --top 3 --lang zh >> "$GITHUB_STEP_SUMMARY"

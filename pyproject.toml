@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vivado-timing-report2md"
+version = "0.1.0"
+description = "Convert Xilinx Vivado timing reports into Markdown tables for pull requests, CI summaries and READMEs."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Gong Can" }]
+keywords = ["vivado", "fpga", "timing", "xilinx", "markdown", "rtl", "eda"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Documentation",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+vt2md = "vivado_tim2md.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/puppyloveer/vivado-timing-report2md"
+Issues = "https://github.com/puppyloveer/vivado-timing-report2md/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
